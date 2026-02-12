@@ -1,0 +1,9 @@
+App\Entity\SocialNetwork:
+  network_fb:
+    label: 'Facebook'
+  network_you:
+    label: 'Youtube'
+  network_tw:
+    label: 'Twitter'
+  network_insta:
+    label: 'Instagram'

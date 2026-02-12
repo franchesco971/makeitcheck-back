@@ -1,0 +1,3 @@
+App\Entity\ModelContract:
+  model{1..5}:
+    file: '<word()>'

@@ -1,0 +1,56 @@
+App\Entity\FrenchRegion:
+  region_01:
+    id: '01' 
+    label: 'Guadeloupe'
+  region_02:
+    id: '02' 
+    label: 'Martinique'
+  region_03:
+    id: '03' 
+    label: 'Guyane'
+  region_04:
+    id: '04' 
+    label: 'La Réunion'
+  region_06:
+    id: '06' 
+    label: 'Mayotte'
+  region_11:
+    id: '11' 
+    label: 'Île-de-France'
+  region_24:
+    id: '24' 
+    label: 'Centre-Val de Loire'
+  region_27:
+    id: '27' 
+    label: 'Bourgogne-Franche-Comté'
+  region_28:
+    id: '28' 
+    label: 'Normandie'
+  region_32:
+    id: '32' 
+    label: 'Hauts-de-France'
+  region_44:
+    id: '44' 
+    label: 'Grand Est'
+  region_52:
+    id: '52' 
+    label: 'Pays de la Loire'
+  region_53:
+    id: '53' 
+    label: 'Bretagne'
+  region_75:
+    id: '75' 
+    label: 'Nouvelle-Aquitaine'
+  region_76:
+    id: '76' 
+    label: 'Occitanie'
+  region_84:
+    id: '84' 
+    label: 'Auvergne-Rhône-Alpes'
+  region_93:
+    id: '93' 
+    label: "Provence-Alpes-Côte d'Azur"
+  region_94:
+    id: '94' 
+    label: 'Corse'
+

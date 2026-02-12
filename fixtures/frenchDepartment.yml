@@ -1,0 +1,397 @@
+App\Entity\FrenchDepartment:
+  department_01:
+    id: '01' 
+    label: "Ain"
+    region: '@region_84'
+  department_02:
+    id: '02' 
+    label: "Aisne"
+    region: '@region_32'
+  department_03:
+    id: '03' 
+    label: "Allier"
+    region: '@region_84'
+  department_04:
+    id: '04' 
+    label: "Alpes-de-Haute-Provence"
+    region: '@region_93'
+  department_05:
+    id: '05' 
+    label: "Hautes-Alpes"
+    region: '@region_93'
+  department_06:
+    id: '06' 
+    label: "Alpes-Maritimes"
+    region: '@region_93'
+  department_07:
+    id: '07' 
+    label: "Ardèche"
+    region: '@region_84'
+  department_08:
+    id: '08' 
+    label: "Ardennes"
+    region: '@region_44'
+  department_09:
+    id: '09' 
+    label: "Ariège"
+    region: '@region_76'
+  department_10:
+    id: '10' 
+    label: "Aube"
+    region: '@region_44'
+  department_11:
+    id: '11' 
+    label: "Aude"
+    region: '@region_76'
+  department_12:
+    id: '12' 
+    label: "Aveyron"
+    region: '@region_76'
+  department_13:
+    id: '13' 
+    label: "Bouches-du-Rhône"
+    region: '@region_93'
+  department_14:
+    id: '14' 
+    label: "Calvados"
+    region: '@region_28'
+  department_15:
+    id: '15' 
+    label: "Cantal"
+    region: '@region_84'
+  department_16:
+    id: '16' 
+    label: "Charente"
+    region: '@region_75'
+  department_17:
+    id: '17' 
+    label: "Charente-Maritime"
+    region: '@region_75'
+  department_18:
+    id: '18' 
+    label: "Cher"
+    region: '@region_24'
+  department_19:
+    id: '19' 
+    label: "Corrèze"
+    region: '@region_75'
+  department_21:
+    id: '21' 
+    label: "Côte-d'Or"
+    region: '@region_27'
+  department_22:
+    id: '22' 
+    label: "Côtes-d'Armor"
+    region: '@region_53'
+  department_23:
+    id: '23' 
+    label: "Creuse"
+    region: '@region_75'
+  department_24:
+    id: '24' 
+    label: "Dordogne"
+    region: '@region_75'
+  department_25:
+    id: '25' 
+    label: "Doubs"
+    region: '@region_27'
+  department_26:
+    id: '26' 
+    label: "Drôme"
+    region: '@region_84'
+  department_27:
+    id: '27' 
+    label: "Eure"
+    region: '@region_28'
+  department_28:
+    id: '28' 
+    label: "Eure-et-Loir"
+    region: '@region_24'
+  department_29:
+    id: '29' 
+    label: "Finistère"
+    region: '@region_53'
+  department_2A:
+    id: '2A' 
+    label: "Corse-du-Sud"
+    region: '@region_94'
+  department_2B:
+    id: '2B' 
+    label: "Haute-Corse"
+    region: '@region_94'
+  department_30:
+    id: '30' 
+    label: "Gard"
+    region: '@region_76'
+  department_31:
+    id: '31' 
+    label: "Haute-Garonne"
+    region: '@region_76'
+  department_32:
+    id: '32' 
+    label: "Gers"
+    region: '@region_76'
+  department_33:
+    id: '33' 
+    label: "Gironde"
+    region: '@region_75'
+  department_34:
+    id: '34' 
+    label: "Hérault"
+    region: '@region_76'
+  department_35:
+    id: '35' 
+    label: "Ille-et-Vilaine"
+    region: '@region_53'
+  department_36:
+    id: '36' 
+    label: "Indre"
+    region: '@region_24'
+  department_37:
+    id: '37' 
+    label: "Indre-et-Loire"
+    region: '@region_24'
+  department_38:
+    id: '38' 
+    label: "Isère"
+    region: '@region_84'
+  department_39:
+    id: '39' 
+    label: "Jura"
+    region: '@region_27'
+  department_40:
+    id: '40' 
+    label: "Landes"
+    region: '@region_75'
+  department_41:
+    id: '41' 
+    label: "Loir-et-Cher"
+    region: '@region_24'
+  department_42:
+    id: '42' 
+    label: "Loire"
+    region: '@region_84'
+  department_43:
+    id: '43' 
+    label: "Haute-Loire"
+    region: '@region_84'
+  department_44:
+    id: '44' 
+    label: "Loire-Atlantique"
+    region: '@region_52'
+  department_45:
+    id: '45' 
+    label: "Loiret"
+    region: '@region_24'
+  department_46:
+    id: '46' 
+    label: "Lot"
+    region: '@region_76'
+  department_47:
+    id: '47' 
+    label: "Lot-et-Garonne"
+    region: '@region_75'
+  department_48:
+    id: '48' 
+    label: "Lozère"
+    region: '@region_76'
+  department_49:
+    id: '49' 
+    label: "Maine-et-Loire"
+    region: '@region_52'
+  department_50:
+    id: '50' 
+    label: "Manche"
+    region: '@region_28'
+  department_51:
+    id: '51' 
+    label: "Marne"
+    region: '@region_44'
+  department_52:
+    id: '52' 
+    label: "Haute-Marne"
+    region: '@region_44'
+  department_53:
+    id: '53' 
+    label: "Mayenne"
+    region: '@region_52'
+  department_54:
+    id: '54' 
+    label: "Meurthe-et-Moselle"
+    region: '@region_44'
+  department_55:
+    id: '55' 
+    label: "Meuse"
+    region: '@region_44'
+  department_56:
+    id: '56' 
+    label: "Morbihan"
+    region: '@region_53'
+  department_57:
+    id: '57' 
+    label: "Moselle"
+    region: '@region_44'
+  department_58:
+    id: '58' 
+    label: "Nièvre"
+    region: '@region_27'
+  department_59:
+    id: '59' 
+    label: "Nord"
+    region: '@region_32'
+  department_60:
+    id: '60' 
+    label: "Oise"
+    region: '@region_32'
+  department_61:
+    id: '61' 
+    label: "Orne"
+    region: '@region_28'
+  department_62:
+    id: '62' 
+    label: "Pas-de-Calais"
+    region: '@region_32'
+  department_63:
+    id: '63' 
+    label: "Puy-de-Dôme"
+    region: '@region_84'
+  department_64:
+    id: '64' 
+    label: "Pyrénées-Atlantiques"
+    region: '@region_75'
+  department_65:
+    id: '65' 
+    label: "Hautes-Pyrénées"
+    region: '@region_76'
+  department_66:
+    id: '66' 
+    label: "Pyrénées-Orientales"
+    region: '@region_76'
+  department_67:
+    id: '67' 
+    label: "Bas-Rhin"
+    region: '@region_44'
+  department_68:
+    id: '68' 
+    label: "Haut-Rhin"
+    region: '@region_44'
+  department_69:
+    id: '69' 
+    label: "Rhône"
+    region: '@region_84'
+  department_70:
+    id: '70' 
+    label: "Haute-Saône"
+    region: '@region_27'
+  department_71:
+    id: '71' 
+    label: "Saône-et-Loire"
+    region: '@region_27'
+  department_72:
+    id: '72' 
+    label: "Sarthe"
+    region: '@region_52'
+  department_73:
+    id: '73' 
+    label: "Savoie"
+    region: '@region_84'
+  department_74:
+    id: '74' 
+    label: "Haute-Savoie"
+    region: '@region_84'
+  department_75:
+    id: '75' 
+    label: "Paris"
+    region: '@region_11'
+  department_76:
+    id: '76' 
+    label: "Seine-Maritime"
+    region: '@region_28'
+  department_77:
+    id: '77' 
+    label: "Seine-et-Marne"
+    region: '@region_11'
+  department_78:
+    id: '78' 
+    label: "Yvelines"
+    region: '@region_11'
+  department_79:
+    id: '79' 
+    label: "Deux-Sèvres"
+    region: '@region_75'
+  department_80:
+    id: '80' 
+    label: "Somme"
+    region: '@region_32'
+  department_81:
+    id: '81' 
+    label: "Tarn"
+    region: '@region_76'
+  department_82:
+    id: '82' 
+    label: "Tarn-et-Garonne"
+    region: '@region_76'
+  department_83:
+    id: '83' 
+    label: "Var"
+    region: '@region_93'
+  department_84:
+    id: '84' 
+    label: "Vaucluse"
+    region: '@region_93'
+  department_85:
+    id: '85' 
+    label: "Vendée"
+    region: '@region_52'
+  department_86:
+    id: '86' 
+    label: "Vienne"
+    region: '@region_75'
+  department_87:
+    id: '87' 
+    label: "Haute-Vienne"
+    region: '@region_75'
+  department_88:
+    id: '88' 
+    label: "Vosges"
+    region: '@region_44'
+  department_89:
+    id: '89' 
+    label: "Yonne"
+    region: '@region_27'
+  department_90:
+    id: '90' 
+    label: "Territoire de Belfort"
+    region: '@region_27'
+  department_91:
+    id: '91' 
+    label: "Essonne"
+    region: '@region_11'
+  department_92:
+    id: '92' 
+    label: "Hauts-de-Seine"
+    region: '@region_11'
+  department_93:
+    id: '93' 
+    label: "Seine-Saint-Denis"
+    region: '@region_11'
+  department_94:
+    id: '94' 
+    label: "Val-de-Marne"
+    region: '@region_11'
+  department_95:
+    id: '95' 
+    label: "Val-d'Oise"
+    region: '@region_11'
+  department_971:
+    id: '971' 
+    label: "Guadeloupe"
+    region: '@region_01'
+  department_972:
+    id: '972' 
+    label: "Martinique"
+    region: '@region_02'
+  department_973:
+    id: '973' 
+    label: "Guyane"
+    region: '@region_03'

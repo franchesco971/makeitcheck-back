@@ -1,0 +1,12 @@
+App\Entity\Request:
+  request_1:
+    requestStatus: <numberBetween(1,3)>
+    contract: '@contract_1'
+    requestDate: <dateTimeBetween("-10 days", "now")>
+    provider: '@user_*'
+    confirmationDate: <dateTimeBetween("-5 days", "now")>
+  request_{2..50}:
+    requestStatus: <numberBetween(1,3)>
+    contract: '@contract_*'
+    requestDate: <dateTimeBetween("-10 days", "now")>
+    provider: '@user_*'

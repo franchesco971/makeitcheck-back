@@ -1,0 +1,12 @@
+export default function authHeader() {
+    const user = JSON.parse(localStorage.getItem('user') || '');
+    // console.log(user)
+  
+    if (user && user.token) {
+      // return { Authorization: 'Bearer ' + user.accessToken };
+      return 'Bearer ' + user.token;
+    } else {
+      // return {};
+      return false
+    }
+  }

@@ -1,0 +1,45 @@
+App\Entity\User:
+    user_admin:
+        username: admin
+        password: \$argon2id\$v=19\$m=65536,t=4,p=1\$Vku2hRs9loXUphy3RxNl1Q\$JbAWovHCsFiQw4eLD7SfQ/81XavrkIC4qbAt7KTHg+I
+        email: admin@example.org
+        roles: ["ROLE_ADMIN"]
+        lastname: ladmin
+        firstname: fname
+        createdAt: '<datetime("now")>'
+        job: '@job_admin'
+        phoneNUmber: '<e164PhoneNumber()>'
+        isVisible: false
+    user_test:
+        username: 'user test'
+        password: 'password'
+        email: '<safeEmail()>'
+        roles: ["ROLE_USER"]
+        lastname: '<lastname()>'
+        firstname: '<firstName()>'
+        createdAt: '<datetime("now")>'
+        job: '@job_*'
+        phoneNUmber: '<e164PhoneNumber()>'
+        isVisible: <randomElement([true, false])>
+    user_test2:
+        username: 'user test 2'
+        password: 'password'
+        email: '<safeEmail()>'
+        roles: ["ROLE_USER"]
+        lastname: '<lastname()>'
+        firstname: '<firstName()>'
+        createdAt: '<datetime("now")>'
+        job: '@job_*'
+        phoneNUmber: '<e164PhoneNumber()>'
+        isVisible: <randomElement([true, false])>
+    user_{1..10}:
+        username: '<userName()>'
+        password: 'password'
+        email: '<safeEmail()>'
+        roles: ["ROLE_USER"]
+        lastname: '<lastname()>'
+        firstname: '<firstName()>'
+        createdAt: '<datetime("now")>'
+        job: '@job_*'
+        phoneNUmber: '<e164PhoneNumber()>'
+        isVisible: <randomElement([true, false])>

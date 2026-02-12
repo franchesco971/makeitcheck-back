@@ -1,0 +1,81 @@
+App\Entity\Project:
+    project_test:
+        deadlineDate: <dateTimeBetween("-15 days","-10 days")>
+        status: <numberBetween(1,5)>
+        startDate: <dateTimeBetween("-2 days","now")>
+        endDate: <dateTimeBetween("+1 days","+5 days")>
+        description: '<sentence(10)>'
+        transportFree: <boolean(50)>
+        # country: 'France'
+        # zipcode: <randomNumber(5)>
+        # city: '<city()>'
+        # address: '<address()>'
+        # frenchDepartment: '@department_*'
+        applicant: '@user_admin'
+        event: '@event_*'
+        location: '@location_*'
+        title: 'projet test'
+    project_past{1..3}:
+        deadlineDate: <dateTimeBetween("-15 days","-10 days")>
+        status: <numberBetween(1,5)>
+        startDate: <dateTimeBetween("-10 days","-5 days")>
+        endDate: <dateTimeBetween("-5 days","-1 days")>
+        description: '<sentence(10)>'
+        transportFree: <boolean(50)>
+        # country: 'France'
+        # zipcode: <randomNumber(5)>
+        # city: '<city()>'
+        # address: '<address()>'
+        # frenchDepartment: '@department_*'
+        applicant: '@user_*'
+        event: '@event_*'
+        location: '@location_*'
+        title: '<sentence(3)>'
+    project_past_dead{1..3}:
+        deadlineDate: <dateTimeBetween("-15 days","-10 days")>
+        status: <numberBetween(1,5)>
+        startDate: <dateTimeBetween("+1 days","+5 days")>
+        endDate: <dateTimeBetween("+5 days","+10 days")>
+        description: '<sentence(10)>'
+        transportFree: <boolean(50)>
+        # country: 'France'
+        # zipcode: <randomNumber(5)>
+        # city: '<city()>'
+        # address: '<address()>'
+        # frenchDepartment: '@department_*'
+        applicant: '@user_*'
+        event: '@event_*'
+        location: '@location_*'
+        title: '<sentence(3)>'
+    project_past_start{1..3}:
+        deadlineDate: <dateTimeBetween("-15 days","-10 days")>
+        status: <numberBetween(1,5)>
+        startDate: <dateTimeBetween("-2 days","now")>
+        endDate: <dateTimeBetween("+1 days","+5 days")>
+        description: '<sentence(10)>'
+        transportFree: <boolean(50)>
+        # country: 'France'
+        # zipcode: <randomNumber(5)>
+        # city: '<city()>'
+        # address: '<address()>'
+        # frenchDepartment: '@department_*'
+        applicant: '@user_*'
+        event: '@event_*'
+        location: '@location_*'
+        title: '<sentence(3)>'
+    project_future{1..3}:
+        deadlineDate: <dateTimeBetween("now","+2 days")>
+        status: <numberBetween(1,5)>
+        startDate: <dateTimeBetween("+2 days","+5 days")>
+        endDate: <dateTimeBetween("+5 days","+7 days")>
+        description: '<sentence(10)>'
+        transportFree: <boolean(50)>
+        # country: 'France'
+        # zipcode: <randomNumber(5)>
+        # city: '<city()>'
+        # address: '<address()>'
+        # frenchDepartment: '@department_*'
+        applicant: '@user_*'
+        event: '@event_*'
+        location: '@location_*'
+        title: '<sentence(3)>'
