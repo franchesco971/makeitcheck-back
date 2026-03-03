@@ -17,7 +17,7 @@ security:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
        
-        main:
+        login:
             # anonymous: true
             pattern: ^/api/login_check
             provider: app_user_provider
@@ -27,24 +27,17 @@ security:
                 password_path: password
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
-            # guard:
-            #     authenticators:
-            #         - App\Security\LoginFormAuthenticator
-            jwt: ~
-            logout:
-                path: app_logout
-                # where to redirect after logout
-                # target: app_any_route
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#firewalls-authentication
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
+            stateless: true
+       
+        public_api:
+            pattern: ^/api/(jobs|users|docs)
+            stateless: true
+            security: false
+            
         api:
             pattern: ^/api/
             stateless: true
-            # anonymous: true
+            lazy: true
             provider: app_user_provider
             # guard:
             #     authenticators:
@@ -59,9 +52,11 @@ security:
         - { path: ^/app, roles: IS_AUTHENTICATED_ANONYMOUSLY }
         - { path: ^/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
         - { path: ^/api/docs, roles: IS_AUTHENTICATED_ANONYMOUSLY } # Allows accessing the Swagger UI
-        - { path: ^/api/users, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, PUT] }
-        - { path: ^/api/links, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, PUT] }
-        - { path: ^/api/*, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET, POST, PUT] }
+        - { path: ^/api/login_check, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/jobs, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET] } # Public pour l'inscription
+        - { path: ^/api/users$, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST] } # Inscription uniquement
+        - { path: ^/api$, roles: IS_AUTHENTICATED_ANONYMOUSLY } # /api sans suite est public
+        - { path: ^/api/, roles: IS_AUTHENTICATED_FULLY } # Tout le reste de /api/* est protégé
         - { path: ^/authentication_token, roles: IS_AUTHENTICATED_ANONYMOUSLY }
         - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
 

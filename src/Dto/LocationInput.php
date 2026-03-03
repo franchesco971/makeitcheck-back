@@ -6,44 +6,32 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 final class LocationInput
 {
-     /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?int $id;
     
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $address;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $zipCode;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $city;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $country;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $frenchDepartment;
 
     public function __construct(
-        ?string $adress = '', 
-        ?string $zipCode = '', 
-        ?string $city = '', 
-        ?string $country = '', 
-        ?string $frenchDepartment
+        ?string $address = null,
+        ?string $zipCode = null,
+        ?string $city = null,
+        ?string $country = null,
+        ?string $frenchDepartment = null
     ) {
-        $this->adress = $adress;
+        $this->address = $address;
         $this->zipCode = $zipCode;
         $this->city = $city;
         $this->country = $country;

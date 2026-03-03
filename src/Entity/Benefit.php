@@ -7,32 +7,26 @@ use App\Repository\BenefitRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource]
 #[ORM\Entity(repositoryClass: BenefitRepository::class)]
 class Benefit
 {
-    #[Orm\Column(type: 'integer')]
-    #[Orm\Id]
-    #[Orm\GeneratedValue]
-    #[Groups(['project:get', 'get', 'contract:get'])]
+    #[ORM\Column(type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[Groups(['project:get', 'get', 'contract:get', 'rate:read', 'request:read'])]
     private $id;
 
-    /**
-     * @ORM#\Column(type="string", length=255)
-     * @Groups({"project:get", "get", "contract:get"})
-     */
+    #[ORM\Column(type: 'string', length: 255)]
+    #[Groups(['project:get', 'get', 'contract:get', 'rate:read', 'request:read'])]
     private $label;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Contract::class, mappedBy="benefit")
-     */
+    #[ORM\OneToMany(targetEntity: Contract::class, mappedBy: 'benefit')]
     private $contracts;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Rate::class, mappedBy="benefit")
-     */
+    #[ORM\OneToMany(targetEntity: Rate::class, mappedBy: 'benefit')]
     private $rates;
 
     public function __construct()

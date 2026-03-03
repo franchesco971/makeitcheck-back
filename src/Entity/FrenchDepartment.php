@@ -20,7 +20,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ApiFilter(SearchFilter::class, properties: ['region' => 'exact'])]
 #[ApiResource(
     operations: [
-        new Get(normalizationContext: ['groups' => ['department:get']]), new Post(), new Delete(), new Put(), 
+        new Get(normalizationContext: ['groups' => ['department:get']]), new Post(), new Delete(), new Put(),
         new GetCollection(normalizationContext: ['groups' => ['department:get']])
     ]
 )]
@@ -44,7 +44,7 @@ class FrenchDepartment
     //  */
     // private $projects;
 
-    #[Orm\OneToMany(targetEntity: Location::class, mappedBy: "frenchDepartment")]
+    #[ORM\OneToMany(targetEntity: Location::class, mappedBy: "frenchDepartment")]
     private $locations;
 
     public function __construct()

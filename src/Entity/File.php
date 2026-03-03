@@ -10,27 +10,27 @@ use Doctrine\ORM\Mapping as ORM;
 #[ApiResource]
 class File
 {
-    const AVATAR = 1;
-    const COVER = 2;
+    public const AVATAR = 1;
+    public const COVER = 2;
 
-    #[Orm\Column(type: 'integer')]
-    #[Orm\Id]
-    #[Orm\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
     private $id;
 
-    #[Orm\Column(type: 'string', length: 255)]
+    #[ORM\Column(type: 'string', length: 255)]
     private $name;
 
-    #[Orm\Column(type: 'string', length: 255)]
+    #[ORM\Column(type: 'string', length: 255)]
     private $originalName;
 
-    #[Orm\Column(type: 'string', length: 255)]
+    #[ORM\Column(type: 'string', length: 255)]
     private $extension;
 
-    #[Orm\Column(type: 'integer')]
+    #[ORM\Column(type: 'integer')]
     private $size;
 
-    #[Orm\Column(type: 'integer')]
+    #[ORM\Column(type: 'integer')]
     private $fileType;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'files')]

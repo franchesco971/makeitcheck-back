@@ -6,15 +6,65 @@ App\Entity\Project:
         endDate: <dateTimeBetween("+1 days","+5 days")>
         description: '<sentence(10)>'
         transportFree: <boolean(50)>
-        # country: 'France'
-        # zipcode: <randomNumber(5)>
-        # city: '<city()>'
-        # address: '<address()>'
-        # frenchDepartment: '@department_*'
         applicant: '@user_admin'
         event: '@event_*'
         location: '@location_*'
         title: 'projet test'
+    project_admin_1:
+        deadlineDate: '<dateTimeBetween("2026-06-15", "2026-06-15")>'
+        status: 1
+        startDate: '<dateTimeBetween("2026-07-15", "2026-07-15")>'
+        endDate: '<dateTimeBetween("2026-07-17", "2026-07-17")>'
+        description: 'Organisation d''un festival de musique électronique avec plusieurs scènes et artistes internationaux. Recherche de techniciens son et lumière.'
+        transportFree: true
+        applicant: '@user_admin'
+        event: '@event_soiree'
+        location: '@location_*'
+        title: 'Festival de Musique Électronique 2026'
+    project_admin_2:
+        deadlineDate: '<dateTimeBetween("2026-07-20", "2026-07-20")>'
+        status: 1
+        startDate: '<dateTimeBetween("2026-08-20", "2026-08-20")>'
+        endDate: '<dateTimeBetween("2026-08-20", "2026-08-20")>'
+        description: 'Célébration d''un mariage dans un château avec 150 invités. Recherche de photographe et vidéaste professionnels.'
+        transportFree: false
+        applicant: '@user_admin'
+        event: '@event_photo'
+        location: '@location_*'
+        title: 'Mariage de Sarah et Thomas'
+    project_admin_3:
+        deadlineDate: '<dateTimeBetween("2026-08-10", "2026-08-10")>'
+        status: 1
+        startDate: '<dateTimeBetween("2026-09-10", "2026-09-10")>'
+        endDate: '<dateTimeBetween("2026-09-12", "2026-09-12")>'
+        description: 'Conférence annuelle sur les nouvelles technologies avec des speakers du monde entier. Besoin d''équipe audiovisuelle.'
+        transportFree: true
+        applicant: '@user_admin'
+        event: '@event_video'
+        location: '@location_*'
+        title: 'Conférence Tech 2026'
+    project_admin_4:
+        deadlineDate: '<dateTimeBetween("2026-05-15", "2026-05-15")>'
+        status: 1
+        startDate: '<dateTimeBetween("2026-06-05", "2026-06-05")>'
+        endDate: '<dateTimeBetween("2026-06-06", "2026-06-06")>'
+        description: 'Organisation d''un tournoi de tennis amateur avec des prix pour les gagnants. Recherche de coordinateurs et arbitres.'
+        transportFree: false
+        applicant: '@user_admin'
+        event: '@event_clip'
+        location: '@location_*'
+        title: 'Tournoi de Tennis Amateur'
+    project_admin_5:
+        deadlineDate: '<dateTimeBetween("2026-09-01", "2026-09-01")>'
+        status: 1
+        startDate: '<dateTimeBetween("2026-10-01", "2026-10-01")>'
+        endDate: '<dateTimeBetween("2026-10-03", "2026-10-03")>'
+        description: 'Séminaire annuel pour 200 employés avec team building et formations. Besoin d''animateurs et formateurs.'
+        transportFree: true
+        applicant: '@user_admin'
+        event: '@event_defile'
+        location: '@location_*'
+        title: 'Séminaire d''Entreprise 2026'
     project_past{1..3}:
         deadlineDate: <dateTimeBetween("-15 days","-10 days")>
         status: <numberBetween(1,5)>

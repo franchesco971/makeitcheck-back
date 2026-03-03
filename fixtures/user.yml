@@ -1,7 +1,7 @@
 App\Entity\User:
     user_admin:
         username: admin
-        password: \$argon2id\$v=19\$m=65536,t=4,p=1\$Vku2hRs9loXUphy3RxNl1Q\$JbAWovHCsFiQw4eLD7SfQ/81XavrkIC4qbAt7KTHg+I
+        password: 'admin'
         email: admin@example.org
         roles: ["ROLE_ADMIN"]
         lastname: ladmin
@@ -13,14 +13,14 @@ App\Entity\User:
     user_test:
         username: 'user test'
         password: 'password'
-        email: '<safeEmail()>'
+        email: test2@example.org
         roles: ["ROLE_USER"]
         lastname: '<lastname()>'
         firstname: '<firstName()>'
         createdAt: '<datetime("now")>'
-        job: '@job_*'
+        job: '@job_photographe'
         phoneNUmber: '<e164PhoneNumber()>'
-        isVisible: <randomElement([true, false])>
+        isVisible: true
     user_test2:
         username: 'user test 2'
         password: 'password'

@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
+use App\Enum\ProjectStatus;
 use App\Repository\ProjectRepository;
 use Doctrine\ORM\Mapping as ORM;
 use App\Dto\ProjectInput;
@@ -20,7 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         new \ApiPlatform\Metadata\Post(
             normalizationContext: ['groups' => ['project:get']],
             denormalizationContext: ['groups' => ['project:post']],
-            input: ProjectInput::class
+            input: ProjectInput::class,
+            processor: \App\State\ProjectProcessor::class
         ),
         new \ApiPlatform\Metadata\Get(
             normalizationContext: ['groups' => ['project:get']],
@@ -29,12 +31,13 @@ use Symfony\Component\Validator\Constraints as Assert;
         new \ApiPlatform\Metadata\Put(
             normalizationContext: ['groups' => ['project:get']],
             denormalizationContext: ['groups' => ['project:post']],
-            input: ProjectInput::class
+            input: ProjectInput::class,
+            processor: \App\State\ProjectProcessor::class
         ),
         new \ApiPlatform\Metadata\Delete()
     ]
 )]
-#[ORM\Table(name: "projects")]
+#[ORM\Table(name: "project")]
 #[ApiFilter(\ApiPlatform\Doctrine\Orm\Filter\SearchFilter::class, properties: ['title' => 'partial', 'applicant.id' => 'exact'])]
 #[ApiFilter(\ApiPlatform\Serializer\Filter\GroupFilter::class)]
 class Project
@@ -42,7 +45,7 @@ class Project
     #[ORM\Column(type: 'integer')]
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[Groups(['get', 'project:get', 'search','contract:detail'])]
+    #[Groups(['get', 'project:get', 'search', 'contract:detail', 'contract:get','request:read'])]
     private $id;
 
     #[ORM\Column(type: 'datetime')]
@@ -50,27 +53,31 @@ class Project
     #[Assert\NotNull]
     private $deadlineDate;
 
-    #[ORM\Column(type: 'integer')]
+    #[ORM\Column(type: 'integer', enumType: ProjectStatus::class)]
     #[Groups(['get', 'project:get'])]
-    private $status;
+    private ProjectStatus $status;
 
     #[ORM\Column(type: 'datetime', nullable: true)]
     #[Groups(['project:get'])]
     private $updatedAt;
 
     #[ORM\Column(type: 'datetime')]
-    #[Groups(['get', 'project:get', 'project:post'])]
+    #[Groups(['project:get'])]
+    private $createdAt;
+
+    #[ORM\Column(type: 'datetime')]
+    #[Groups(['get', 'project:get', 'project:post', 'contract:get'])]
     #[Assert\NotNull]
     private $startDate;
 
     #[ORM\Column(type: 'datetime')]
-    #[Groups(['get', 'project:get', 'project:post'])]
+    #[Groups(['get', 'project:get', 'project:post', 'contract:get'])]
     #[Assert\NotNull]
     private $endDate;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "projects")]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['project:get', 'project:post'])]
+    #[Groups(['project:get', 'project:post', 'contract:get'])]
     #[MaxDepth(1)]
     private $applicant;
 
@@ -114,12 +121,12 @@ class Project
     //  */
     // private $frenchDepartment;
 
-    #[ORM\ManyToOne(targetEntity: Location::class, inversedBy: "projects")]
+    #[ORM\ManyToOne(targetEntity: Location::class, inversedBy: 'projects', cascade: ['persist'])]
     #[Groups(['project:get', 'project:post', 'Location:post'])]
     private $location;
 
     #[ORM\Column(type: 'string', length: 255)]
-    #[Groups(['project:get', 'search', 'project:post', 'contract:detail'])]
+    #[Groups(['project:get', 'search', 'project:post', 'contract:detail', 'contract:get', 'request:read'])]
     #[Assert\NotNull]
     private $title;
 
@@ -128,8 +135,10 @@ class Project
     private $contracts;
 
     public function __construct() {
-        $this->status = 1;
+        $this->status = ProjectStatus::DRAFT;
         $this->transportFree = false;
+        $this->contracts = new \Doctrine\Common\Collections\ArrayCollection();
+        $this->createdAt = new \DateTime();
     }
 
     public function getId(): ?int
@@ -149,12 +158,12 @@ class Project
         return $this;
     }
 
-    public function getStatus(): ?int
+    public function getStatus(): ?ProjectStatus
     {
         return $this->status;
     }
 
-    public function setStatus(int $status): self
+    public function setStatus(ProjectStatus $status): self
     {
         $this->status = $status;
 
@@ -169,6 +178,18 @@ class Project
     public function setUpdatedAt(?\DateTimeInterface $updatedAt): self
     {
         $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }

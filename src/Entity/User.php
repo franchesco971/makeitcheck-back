@@ -36,7 +36,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'integer')]
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[Groups(['get', 'simple', 'contract:get'])]
+    #[Groups(['project:get','get', 'simple', 'contract:get'])]
     private $id;
 
     #[ORM\Column(type: 'string', length: 180, unique: true)]
@@ -114,6 +114,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[Groups(['project:get', 'get', 'user_put'])]
     private $phoneNumber;
 
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    #[Groups(['project:get', 'get', 'user_put'])]
+    private $isProfessional;
+
+    #[ORM\Column(type: 'string', length: 14, nullable: true)]
+    #[Groups(['project:get', 'get', 'user_put'])]
+    #[Assert\Length(
+        exactly: 14,
+        exactMessage: 'Le numéro SIRET doit contenir exactement {{ limit }} chiffres'
+    )]
+    #[Assert\Regex(
+        pattern: '/^\d{14}$/',
+        message: 'Le numéro SIRET doit contenir uniquement des chiffres'
+    )]
+    private $siret;
+
     #[ORM\Column(type: 'boolean')]
     #[Groups(['project:get', 'get'])]
     private $isVisible;
@@ -129,6 +145,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Request::class, mappedBy: "provider", orphanRemoval: true)]
     private $requests;
 
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Availability::class, cascade: ['persist', 'remove'])]
+    #[Groups(['get', 'user:read'])]
+    private Collection $availabilities;
+
     public function __construct()
     {
         $this->projects = new ArrayCollection();
@@ -137,8 +157,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->files = new ArrayCollection();
         $this->createdAt = new \DateTime();
         $this->isVisible = true;
-        // $this->contracts = new ArrayCollection();
+        $this->isProfessional = false;
+        $this->roles = ['ROLE_USER'];
         $this->requests = new ArrayCollection();
+        $this->availabilities = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -468,5 +490,63 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserIdentifier(): string
     {
         return $this->email;
+    }
+
+    /**
+     * @return Collection<int, Availability>
+     */
+    public function getAvailabilities(): Collection
+    {
+        return $this->availabilities;
+    }
+
+    public function addAvailability(Availability $availability): static
+    {
+        if (!$this->availabilities->contains($availability)) {
+            $this->availabilities->add($availability);
+            $availability->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvailability(Availability $availability): static
+    {
+        if ($this->availabilities->removeElement($availability)) {
+            if ($availability->getUser() === $this) {
+                $availability->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getIsProfessional(): ?bool
+    {
+        return $this->isProfessional;
+    }
+
+    public function setIsProfessional(bool $isProfessional): self
+    {
+        $this->isProfessional = $isProfessional;
+
+        return $this;
+    }
+
+    public function getSiret(): ?string
+    {
+        return $this->siret;
+    }
+
+    public function setSiret(?string $siret): self
+    {
+        // Nettoyer le SIRET en enlevant les espaces avant de le stocker
+        if ($siret !== null) {
+            $siret = preg_replace('/\s+/', '', $siret);
+        }
+        
+        $this->siret = $siret;
+
+        return $this;
     }
 }

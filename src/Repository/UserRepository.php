@@ -37,4 +37,71 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $em->persist($user);
         $em->flush();
     }
+
+    /**
+     * Recherche de prestataires avec filtres avancés
+     *
+     * @param array $filters Filtres de recherche (query, eventId, page, limit)
+     * @return array Tableau avec 'items' et 'total'
+     */
+    public function searchProviders(array $filters): array
+    {
+        $query = $filters['query'] ?? '';
+        $eventId = $filters['eventId'] ?? null;
+        $page = $filters['page'] ?? 1;
+        $limit = $filters['limit'] ?? 20;
+        $offset = ($page - 1) * $limit;
+
+        // Construction de la requête principale
+        $qb = $this->createQueryBuilder('u')
+            ->andWhere('u.roles LIKE :providerRole')
+            ->setParameter('providerRole', '%ROLE_PROVIDER%');
+
+        // Filtre par texte de recherche
+        if (!empty($query)) {
+            $qb->andWhere('
+                LOWER(u.firstName) LIKE LOWER(:query) OR
+                LOWER(u.lastName) LIKE LOWER(:query) OR
+                LOWER(u.email) LIKE LOWER(:query) OR
+                LOWER(u.username) LIKE LOWER(:query)
+            ')
+            ->setParameter('query', '%' . $query . '%');
+        }
+
+        // Filtre par événement via les projets/contrats
+        if ($eventId) {
+            $qb->innerJoin('u.requests', 'req')
+               ->innerJoin('req.contract', 'c')
+               ->innerJoin('c.project', 'p')
+               ->innerJoin('p.event', 'e')
+               ->andWhere('e.id = :eventId')
+               ->setParameter('eventId', $eventId);
+        }
+
+        // Compter le total
+        $countQb = clone $qb;
+        $total = (int) $countQb
+            ->select('COUNT(DISTINCT u.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        // Récupérer les résultats paginés
+        $items = $qb
+            ->select('u')
+            ->distinct()
+            ->orderBy('u.firstName', 'ASC')
+            ->addOrderBy('u.lastName', 'ASC')
+            ->setFirstResult($offset)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+
+        return [
+            'items' => $items,
+            'total' => $total,
+            'page' => $page,
+            'limit' => $limit,
+            'pages' => ceil($total / $limit)
+        ];
+    }
 }

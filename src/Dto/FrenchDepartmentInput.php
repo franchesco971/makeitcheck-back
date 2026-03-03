@@ -6,25 +6,19 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 final class FrenchDepartmentInput
 {
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $id;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?string $label;
 
-    /**
-     * @Groups({"project:post"})
-     */
+    #[Groups(["project:post"])]
     public ?RegionInput $region;
 
     public function __construct(
-        ?string $id = '', 
-        ?string $label = '', 
-        ?RegionInput $region
+        ?string $id = null,
+        ?string $label = null,
+        ?RegionInput $region = null
     ) {
         $this->id = $id;
         $this->label = $label;

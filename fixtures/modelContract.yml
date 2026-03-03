@@ -1,3 +1,5 @@
 App\Entity\ModelContract:
+  model_test:
+    file: 'voluptas'
   model{1..5}:
     file: '<word()>'

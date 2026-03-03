@@ -94,10 +94,11 @@
         }
     },
     "require-dev": {
-        "doctrine/doctrine-fixtures-bundle": "^4.1",
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "hautelook/alice-bundle": "^2.16",
         "symfony/maker-bundle": "^1.62",
         "symfony/stopwatch": "7.2.*",
         "symfony/web-profiler-bundle": "7.2.*",
-        "zenstruck/foundry": "*"
+        "zenstruck/foundry": "^2.9"
     }
 }

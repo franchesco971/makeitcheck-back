@@ -12,21 +12,6 @@ use ApiPlatform\Serializer\Filter\GroupFilter;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @ApiResource(
- *      collectionOperations={
- *          "post",
- *          "get"
- *      },
- *      itemOperations={
- *          "delete",
- *          "put",
- *          "get"
- *      }
- * )
- * @ApiFilter(GroupFilter::class)
- * @ORM\Entity(repositoryClass=LocationRepository::class)
- */
 #[ORM\Entity(repositoryClass: LocationRepository::class)]
 #[ApiResource(
     operations: [
@@ -58,7 +43,7 @@ class Location
 
     #[ORM\ManyToOne(targetEntity: FrenchDepartment::class, inversedBy: "locations")]
     #[Groups(['project:get', 'location:get', 'project:post', 'get'])]
-    #[ORM\JoinColumn(name: "french_department_id", referencedColumnName: "id", nullable: false)]
+    #[ORM\JoinColumn(name: "french_department_id", referencedColumnName: "id", nullable: true)]
     private $frenchDepartment;
 
     #[ORM\ManyToMany(targetEntity: Rate::class, inversedBy: "locations")]

@@ -7,19 +7,19 @@ use App\Repository\EventRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: EventRepository::class)]
 #[ApiResource]
 class Event
 {
-    #[Orm\Column(type: 'integer')]
-    #[Orm\Id]
-    #[Orm\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
     #[Groups(['project:get', 'get', 'search'])]
     private $id;
 
-    #[Orm\Column(type: 'string', length: 255)]
+    #[ORM\Column(type: 'string', length: 255)]
     #[Groups(['project:get', 'get', 'search'])]
     private $label;
 

@@ -5,56 +5,58 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
+use App\Enum\RequestStatus;
 use App\Repository\RequestRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
-#[ApiFilter(SearchFilter::class, properties: ['contract.id' => 'exact'])]
+#[ApiFilter(SearchFilter::class, properties: ['contract.id' => 'exact', 'provider.id' => 'exact'])]
 #[ApiResource(
     operations: [
-        new \ApiPlatform\Metadata\GetCollection(normalizationContext: ['groups' => ['contract:get']]),
-        new \ApiPlatform\Metadata\Post(),
-        new \ApiPlatform\Metadata\Get(normalizationContext: ['groups' => ['contract:get']]),
-        new \ApiPlatform\Metadata\Put(),
+        new \ApiPlatform\Metadata\GetCollection(normalizationContext: ['groups' => ['request:read']]),
+        new \ApiPlatform\Metadata\Post(denormalizationContext: ['groups' => ['request:write']]),
+        new \ApiPlatform\Metadata\Get(normalizationContext: ['groups' => ['request:read']]),
+        new \ApiPlatform\Metadata\Put(
+            denormalizationContext: ['groups' => ['request:update']],
+            processor: \App\State\RequestUpdateProcessor::class
+        ),
         new \ApiPlatform\Metadata\Delete()
     ]
 )]
 #[ORM\Entity(repositoryClass: RequestRepository::class)]
 class Request
 {
-    public const SUBMITTED = 1;
-    public const ACCEPTED = 2;
-    public const REJECTED = 3;
-    
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
-    #[Groups(['contract:get'])]
+    #[Groups(['contract:get', 'request:read'])]
     private $id;
 
     #[ORM\Column(type: 'datetime')]
-    #[Groups(['contract:get'])]
+    #[Groups(['contract:get', 'request:read'])]
     private $requestDate;
 
-    #[ORM\Column(type: 'integer')]
-    #[Groups(['contract:get'])]
-    private $requestStatus;
+    #[ORM\Column(type: 'integer', enumType: RequestStatus::class)]
+    #[Groups(['contract:get', 'request:read', 'request:write', 'request:update'])]
+    private RequestStatus $requestStatus;
 
     #[ORM\ManyToOne(targetEntity: Contract::class, inversedBy: "requests")]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['contract:get', 'request:read', 'request:write'])]
     private $contract;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "requests")]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['contract:get'])]
+    #[Groups(['contract:get', 'request:read', 'request:write'])]
     private $provider;
 
     #[ORM\Column(type: 'datetime', nullable: true)]
+    #[Groups(['contract:get', 'request:read', 'request:update'])]
     private $confirmationDate;
 
     public function __construct() {
         $this->requestDate = new \DateTime();
-        $this->requestStatus = self::SUBMITTED;
+        $this->requestStatus = RequestStatus::SUBMITTED;
     }
 
     public function getId(): ?int
@@ -74,12 +76,12 @@ class Request
         return $this;
     }
 
-    public function getRequestStatus(): ?int
+    public function getRequestStatus(): ?RequestStatus
     {
         return $this->requestStatus;
     }
 
-    public function setRequestStatus(int $requestStatus): self
+    public function setRequestStatus(RequestStatus $requestStatus): self
     {
         $this->requestStatus = $requestStatus;
 
