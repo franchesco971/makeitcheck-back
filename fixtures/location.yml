@@ -1,4 +1,10 @@
 App\Entity\Location:
+  location_test:
+    address: 50%? <address()>
+    city: 50%? <city()>
+    zipcode: 89340
+    country: 'France'
+    frenchDepartment: '@department_89'
   location_{1..10}:
     address: 50%? <address()>
     city: 50%? <city()>

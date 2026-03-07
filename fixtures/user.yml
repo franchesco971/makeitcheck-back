@@ -2,7 +2,7 @@ App\Entity\User:
     user_admin:
         username: admin
         password: 'admin'
-        email: admin@example.org
+        email: admin_mic@yopmail.com
         roles: ["ROLE_ADMIN"]
         lastname: ladmin
         firstname: fname
@@ -13,7 +13,7 @@ App\Entity\User:
     user_test:
         username: 'user test'
         password: 'password'
-        email: test2@example.org
+        email: test_mic@yopmail.com
         roles: ["ROLE_USER"]
         lastname: '<lastname()>'
         firstname: '<firstName()>'

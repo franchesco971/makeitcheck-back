@@ -5,11 +5,18 @@ App\Entity\Contract:
     contractDate: 50%? <dateTimeBetween("now","+10 days")>
     modelContract: '@model*'
     project: '@project_test'
-    benefit: '@benefit_*'
+    benefit: '@benefit_hote'
   contract_{2..10}:
     status: <numberBetween(1,2)>
     score: 50%? <numberBetween(1,5)>
     contractDate: 50%? <dateTimeBetween("now","+10 days")>
     modelContract: '@model*'
-    project: '@project_*'
+    project: '@project_admin_*'
+    benefit: '@benefit_*'
+  contract_{11..20}:
+    status: <numberBetween(1,2)>
+    score: 50%? <numberBetween(1,5)>
+    contractDate: 50%? <dateTimeBetween("now","+10 days")>
+    modelContract: '@model*'
+    project: '@project_past_*'
     benefit: '@benefit_*'

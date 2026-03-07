@@ -278,10 +278,15 @@ final class ProjectProcessor implements ProcessorInterface
             }
         }
 
-        // Récupérer le modèle de contrat par défaut
-        $defaultModel = $this->modelContractRepository->findOneBy(['file' => 'voluptas']);
+        // Récupérer le modèle de contrat par défaut (le premier disponible)
+        $defaultModel = $this->modelContractRepository->find(1);
         if (!$defaultModel) {
-            return;
+            // Si l'ID 1 n'existe pas, prendre le premier modèle disponible
+            $allModels = $this->modelContractRepository->findAll();
+            if (empty($allModels)) {
+                return;
+            }
+            $defaultModel = $allModels[0];
         }
 
         // Parcourir les nouvelles prestations

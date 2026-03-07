@@ -20,7 +20,13 @@ use Symfony\Component\Serializer\Attribute\Groups;
             denormalizationContext: ['groups' => ['request:update']],
             processor: \App\State\RequestUpdateProcessor::class
         ),
-        new \ApiPlatform\Metadata\Delete()
+        new \ApiPlatform\Metadata\Delete(),
+        new \ApiPlatform\Metadata\Post(
+            uriTemplate: '/requests/{id}/send-for-signature',
+            controller: \App\Controller\SignatureController::class . '::sendForSignature',
+            read: false,
+            deserialize: false
+        )
     ]
 )]
 #[ORM\Entity(repositoryClass: RequestRepository::class)]
@@ -53,6 +59,26 @@ class Request
     #[ORM\Column(type: 'datetime', nullable: true)]
     #[Groups(['contract:get', 'request:read', 'request:update'])]
     private $confirmationDate;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    #[Groups(['request:read'])]
+    private ?string $yousignSignatureRequestId = null;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    #[Groups(['request:read'])]
+    private ?string $yousignDocumentId = null;
+
+    #[ORM\Column(type: 'string', length: 50, nullable: true)]
+    #[Groups(['request:read'])]
+    private ?string $yousignStatus = null;
+
+    #[ORM\Column(type: 'string', length: 500, nullable: true)]
+    #[Groups(['request:read'])]
+    private ?string $signedDocumentUrl = null;
+
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    #[Groups(['request:read'])]
+    private ?\DateTimeInterface $signedAt = null;
 
     public function __construct() {
         $this->requestDate = new \DateTime();
@@ -120,6 +146,66 @@ class Request
     public function setConfirmationDate(?\DateTimeInterface $confirmationDate): self
     {
         $this->confirmationDate = $confirmationDate;
+
+        return $this;
+    }
+
+    public function getYousignSignatureRequestId(): ?string
+    {
+        return $this->yousignSignatureRequestId;
+    }
+
+    public function setYousignSignatureRequestId(?string $yousignSignatureRequestId): self
+    {
+        $this->yousignSignatureRequestId = $yousignSignatureRequestId;
+
+        return $this;
+    }
+
+    public function getYousignDocumentId(): ?string
+    {
+        return $this->yousignDocumentId;
+    }
+
+    public function setYousignDocumentId(?string $yousignDocumentId): self
+    {
+        $this->yousignDocumentId = $yousignDocumentId;
+
+        return $this;
+    }
+
+    public function getYousignStatus(): ?string
+    {
+        return $this->yousignStatus;
+    }
+
+    public function setYousignStatus(?string $yousignStatus): self
+    {
+        $this->yousignStatus = $yousignStatus;
+
+        return $this;
+    }
+
+    public function getSignedDocumentUrl(): ?string
+    {
+        return $this->signedDocumentUrl;
+    }
+
+    public function setSignedDocumentUrl(?string $signedDocumentUrl): self
+    {
+        $this->signedDocumentUrl = $signedDocumentUrl;
+
+        return $this;
+    }
+
+    public function getSignedAt(): ?\DateTimeInterface
+    {
+        return $this->signedAt;
+    }
+
+    public function setSignedAt(?\DateTimeInterface $signedAt): self
+    {
+        $this->signedAt = $signedAt;
 
         return $this;
     }

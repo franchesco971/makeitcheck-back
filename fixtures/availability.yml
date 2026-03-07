@@ -1,4 +1,10 @@
 App\Entity\Availability:
+  availability_test:
+    user: '@user_test'
+    startDate: '<datetime("now")>'
+    endDate: '<datetime("+1 month")>'
+    status: 'available'
+    notes: 'availability_test'
   availability_{1..30}:
     user: '@user_*'
     startDate: '<dateTimeBetween("now", "+2 months")>'

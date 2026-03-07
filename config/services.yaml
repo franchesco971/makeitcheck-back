@@ -5,6 +5,9 @@
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
     file_directory: '%kernel.project_dir%/public/uploads/'
+    yousign_api_key: '%env(YOUSIGN_API_KEY)%'
+    yousign_sandbox_mode: '%env(bool:YOUSIGN_SANDBOX_MODE)%'
+    yousign_webhook_secret: '%env(YOUSIGN_WEBHOOK_SECRET)%'
 
 services:
     # default configuration for services in *this* file
@@ -33,3 +36,19 @@ services:
     App\Event\JWTAuthenticatedListener:
         tags:
             - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_created, method: onJWTCreated }
+
+    # Yousign Service
+    App\Service\YousignService:
+        arguments:
+            $yousignApiKey: '%yousign_api_key%'
+            $yousignSandboxMode: '%yousign_sandbox_mode%'
+
+    # Signature Workflow Service
+    App\Service\SignatureWorkflowService:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+
+    # Yousign Webhook Controller
+    App\Controller\YousignWebhookController:
+        arguments:
+            $yousignWebhookSecret: '%yousign_webhook_secret%'
