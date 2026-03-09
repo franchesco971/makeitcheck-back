@@ -42,7 +42,9 @@ class SignatureWorkflowService
 
         // 1. Générer le PDF
         $this->logger->info('Generating PDF for signature', ['request_id' => $request->getId()]);
-        $pdfBase64 = $this->pdfGenerator->generateContractPdf($request);
+        $pdfResult = $this->pdfGenerator->generateContractPdf($request);
+        $pdfBase64 = $pdfResult['content'];
+        $signaturePage = $pdfResult['signaturePage'];
 
         // 2. Préparer les signataires
         $signers = [
@@ -50,17 +52,17 @@ class SignatureWorkflowService
                 'firstName' => $applicant->getFirstName(),
                 'lastName' => $applicant->getLastName(),
                 'email' => $applicant->getEmail(),
-                'signaturePage' => 1,
-                'signatureX' => 100,
-                'signatureY' => 650,
+                'signaturePage' => $signaturePage,
+                'signatureX' => 70,
+                'signatureY' => 210,
             ],
             [
                 'firstName' => $provider->getFirstName(),
                 'lastName' => $provider->getLastName(),
                 'email' => $provider->getEmail(),
-                'signaturePage' => 1,
-                'signatureX' => 350,
-                'signatureY' => 650,
+                'signaturePage' => $signaturePage,
+                'signatureX' => 345,
+                'signatureY' => 210,
             ],
         ];
 
@@ -72,7 +74,7 @@ class SignatureWorkflowService
             $request->getId()
         );
 
-        $this->logger->info('Creating Yousign signature request', [
+        $this->logger->info('signature workflow service : Creating Yousign signature request', [
             'request_id' => $request->getId(),
             'document_name' => $documentName,
         ]);

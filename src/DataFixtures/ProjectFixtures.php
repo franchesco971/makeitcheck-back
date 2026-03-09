@@ -61,6 +61,7 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface
         $project->setLocation($this->getReference(LocationFixtures::LOCATION_PARIS_ZENITH, Location::class));
         $project->setApplicant($this->getReference(UserFixtures::USER_ADMIN, User::class));
         $manager->persist($project);
+        $this->addReference('project_test', $project);
 
         for ($i = 0; $i < 18; $i++) {
             $project = new Project();

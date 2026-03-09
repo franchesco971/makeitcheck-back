@@ -1,5 +1,0 @@
-App\Entity\Link:
-  link_{1..10}:
-    url: '<url()>'
-    user: '@user_*'
-    socialNetwork: '@network_*'

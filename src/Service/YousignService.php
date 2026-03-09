@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use Symfony\Component\Mime\Part\DataPart;
+use Symfony\Component\Mime\Part\Multipart\FormDataPart;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Psr\Log\LoggerInterface;
 
@@ -70,18 +72,24 @@ class YousignService
                 'signature_request_id' => $signatureRequestId,
             ]);
 
+            $formData = new FormDataPart([
+                'nature' => 'signable_document',
+                'file' => new DataPart(
+                    base64_decode($documentContent),
+                    $documentName,
+                    'application/pdf'
+                ),
+            ]);
+
             $documentResponse = $this->httpClient->request(
                 'POST',
                 $uploadUrl,
                 [
-                    'headers' => [
-                        'Authorization' => 'Bearer ' . $this->yousignApiKey,
-                        'Content-Type' => 'application/json',
-                    ],
-                    'json' => [
-                        'nature' => 'signable_document',
-                        'file' => $documentContent,
-                    ],
+                    'headers' => array_merge(
+                        ['Authorization' => 'Bearer ' . $this->yousignApiKey],
+                        $formData->getPreparedHeaders()->toArray()
+                    ),
+                    'body' => $formData->bodyToString(),
                 ]
             );
 
@@ -108,6 +116,7 @@ class YousignService
                                 'first_name' => $signer['firstName'],
                                 'last_name' => $signer['lastName'],
                                 'email' => $signer['email'],
+                                'locale' => $signer['locale'] ?? 'fr',
                             ],
                             'signature_level' => 'electronic_signature',
                             'signature_authentication_mode' => 'otp_email',
@@ -133,6 +142,8 @@ class YousignService
                 $this->logger->info('Signer added with signature field', [
                     'signer_id' => $signerId,
                     'email' => $signer['email'],
+                    "signatureX" => $signer['signatureX'] ?? 3852,
+                    "signatureY" => $signer['signatureY'] ?? 8175,
                 ]);
             }
 

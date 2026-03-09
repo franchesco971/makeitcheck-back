@@ -23,8 +23,10 @@ class ContractPdfGeneratorService
 
     /**
      * Génère un PDF de contrat à partir d'une Request
+     *
+     * @return array{content: string, signaturePage: int}
      */
-    public function generateContractPdf(Request $request): string
+    public function generateContractPdf(Request $request): array
     {
         try {
             $contract = $request->getContract();
@@ -44,9 +46,12 @@ class ContractPdfGeneratorService
             $html = $this->generateHtmlForContractType($contractType, $request, $contract, $applicant, $provider);
 
             // Convertir en PDF
-            $pdfContent = $this->convertHtmlToPdf($html);
+            $result = $this->convertHtmlToPdf($html);
 
-            return base64_encode($pdfContent);
+            return [
+                'content' => base64_encode($result['content']),
+                'signaturePage' => $result['pageCount'],
+            ];
 
         } catch (\Exception $e) {
             $this->logger->error('Error generating contract PDF', [
@@ -204,14 +209,14 @@ class ContractPdfGeneratorService
             <h3>Le Client</h3>
             <p>{$applicant->getFirstName()} {$applicant->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
         
         <div class="signature-block">
             <h3>Le Prestataire</h3>
             <p>{$provider->getFirstName()} {$provider->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
     </div>
     
@@ -308,14 +313,14 @@ HTML;
             <h3>Le Professionnel</h3>
             <p>{$applicant->getFirstName()} {$applicant->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
         
         <div class="signature-block">
             <h3>Le Particulier</h3>
             <p>{$provider->getFirstName()} {$provider->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
     </div>
     
@@ -412,14 +417,14 @@ HTML;
             <h3>Le Particulier</h3>
             <p>{$applicant->getFirstName()} {$applicant->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
         
         <div class="signature-block">
             <h3>Le Professionnel</h3>
             <p>{$provider->getFirstName()} {$provider->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
     </div>
     
@@ -524,14 +529,14 @@ HTML;
             <h3>Le Demandeur</h3>
             <p>{$applicant->getFirstName()} {$applicant->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
         
         <div class="signature-block">
             <h3>Le Prestataire</h3>
             <p>{$provider->getFirstName()} {$provider->getLastName()}</p>
             <div class="signature-space">Signature électronique</div>
-            <p>Date : _______________</p>
+            <p>Date : {$this->formatDate(new \DateTime())}</p>
         </div>
     </div>
     
@@ -656,6 +661,7 @@ li {
     display: table;
     width: 100%;
     margin-top: 50px;
+    page-break-before: always;
     page-break-inside: avoid;
 }
 
@@ -697,8 +703,10 @@ CSS;
 
     /**
      * Convertit le HTML en PDF
+     *
+     * @return array{content: string, pageCount: int}
      */
-    private function convertHtmlToPdf(string $html): string
+    private function convertHtmlToPdf(string $html): array
     {
         $options = new Options();
         $options->set('isHtml5ParserEnabled', true);
@@ -710,7 +718,10 @@ CSS;
         $dompdf->setPaper('A4', 'portrait');
         $dompdf->render();
 
-        return $dompdf->output();
+        return [
+            'content' => $dompdf->output(),
+            'pageCount' => $dompdf->getCanvas()->get_page_count(),
+        ];
     }
 
     /**

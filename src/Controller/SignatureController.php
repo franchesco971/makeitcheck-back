@@ -69,7 +69,9 @@ class SignatureController extends AbstractController
 
             // 1. Générer le PDF du contrat
             $this->logger->info('Generating contract PDF');
-            $pdfBase64 = $this->pdfGenerator->generateContractPdf($request);
+            $pdfResult = $this->pdfGenerator->generateContractPdf($request);
+            $pdfBase64 = $pdfResult['content'];
+            $signaturePage = $pdfResult['signaturePage'];
 
             // 2. Préparer les signataires
             $signers = [
@@ -77,19 +79,20 @@ class SignatureController extends AbstractController
                     'firstName' => $applicant->getFirstName(),
                     'lastName' => $applicant->getLastName(),
                     'email' => $applicant->getEmail(),
-                    'signaturePage' => 1,
-                    'signatureX' => 100,
-                    'signatureY' => 650, // Position pour le premier signataire
+                    'signaturePage' => $signaturePage,
+                    'signatureX' => 70,
+                    'signatureY' => 185,
                 ],
                 [
                     'firstName' => $provider->getFirstName(),
                     'lastName' => $provider->getLastName(),
                     'email' => $provider->getEmail(),
-                    'signaturePage' => 1,
-                    'signatureX' => 350,
-                    'signatureY' => 650, // Position pour le deuxième signataire
+                    'signaturePage' => $signaturePage,
+                    'signatureX' => 345,
+                    'signatureY' => 185,
                 ],
             ];
+
 
             // 3. Créer la demande de signature Yousign
             $documentName = sprintf(
@@ -106,7 +109,7 @@ class SignatureController extends AbstractController
                 $webhookUrl = null; // Ou votre URL ngrok
             }
 
-            $this->logger->info('Creating Yousign signature request', [
+            $this->logger->info('signature controller : Creating Yousign signature request', [
                 'document_name' => $documentName,
             ]);
 

@@ -33,6 +33,21 @@ class ContractFixtures extends Fixture implements DependentFixtureInterface
             BenefitFixtures::BENEFIT_BARMAN,
         ];
 
+        $contract = new Contract();
+        $contract->setTitle('contrat de test');
+        $contract->setDescription($faker->paragraph());
+        $contract->setStatus(ContractStatus::PENDING);
+        $contract->setHourRate($faker->randomFloat(2, 20, 100));
+        $contract->setDailyRate($faker->randomFloat(2, 150, 800));
+        $contract->setContractDate($faker->dateTimeBetween('now', '+10 days'));
+        $contract->setScore(1);
+        $contract->setModelContract($this->getReference(ModelContractFixtures::MODEL_STANDARD, ModelContract::class));
+        $contract->setBenefit($this->getReference(BenefitFixtures::BENEFIT_PHOTOGRAPHE, Benefit::class));
+        $contract->setProject($this->getReference('project_test', Project::class));
+
+        $manager->persist($contract);
+        $this->addReference('contract_test', $contract);
+
         for ($i = 0; $i < 20; $i++) {
             $contract = new Contract();
             $contract->setTitle($faker->sentence(4));
